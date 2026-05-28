@@ -289,35 +289,11 @@ body.light nav{
     transition:0.35s;
 }
 
-.card::before{
-
-    content:'';
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-    linear-gradient(
-    135deg,
-    rgba(255,255,255,0.06),
-    transparent 40%
-    );
-
-    opacity:0;
-
-    transition:0.35s;
-}
-
 .card:hover{
 
     transform:translateY(-6px);
 
     border-color:rgba(139,92,246,0.28);
-}
-
-.card:hover::before{
-    opacity:1;
 }
 
 .question{
@@ -362,20 +338,24 @@ body.light nav{
     border-color:rgba(139,92,246,0.4);
 }
 
+/* HELYES */
+
 .correct{
 
-    background:rgba(34,197,94,0.15)!important;
+    background:rgba(34,197,94,0.18)!important;
 
-    border-color:rgba(34,197,94,0.8)!important;
+    border:2px solid #22c55e!important;
 
     color:#4ade80!important;
 }
 
+/* ROSSZ */
+
 .wrong{
 
-    background:rgba(239,68,68,0.15)!important;
+    background:rgba(239,68,68,0.18)!important;
 
-    border-color:rgba(239,68,68,0.8)!important;
+    border:2px solid #ef4444!important;
 
     color:#f87171!important;
 }
@@ -438,8 +418,6 @@ body.light .cheat{
     transform:scale(1.08);
 }
 
-/* MOBILE */
-
 @media(max-width:768px){
 
     .hero h1{
@@ -485,8 +463,6 @@ body.light .cheat{
 
     <p>
         Modern cyberpunk hálózati és informatikai kvíz rendszer.
-        Azonnali visszajelzés, animált design,
-        dark/light mode és cheat rendszer.
     </p>
 
 </section>
@@ -592,7 +568,7 @@ quizData.forEach((item,index)=>{
     quiz.appendChild(card);
 });
 
-/* ANSWERS */
+/* VALASZOK */
 
 document.querySelectorAll(".answer")
 .forEach(btn=>{
@@ -620,6 +596,8 @@ document.querySelectorAll(".answer")
             a.style.pointerEvents="none";
         });
 
+        /* HA JO */
+
         if(i === quizData[q].correct){
 
             btn.classList.add("correct");
@@ -634,8 +612,11 @@ document.querySelectorAll(".answer")
 
             scoreElement.innerText =
             score;
+        }
 
-        }else{
+        /* HA ROSSZ */
+
+        else{
 
             btn.classList.add("wrong");
 
